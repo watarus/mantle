@@ -6,6 +6,8 @@
 
 **Submission for [The Turing Test Hackathon 2026](https://dorahacks.io/hackathon/mantleturingtesthackathon2026) · Track: AI × RWA**
 
+**📤 Submitted BUIDL: https://dorahacks.io/buidl/44319**
+
 [![CI](https://github.com/watarus/mantle/actions/workflows/ci.yml/badge.svg)](https://github.com/watarus/mantle/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go)](go.mod)
 [![Solidity](https://img.shields.io/badge/Solidity-0.8.24-363636?logo=solidity)](contracts/)

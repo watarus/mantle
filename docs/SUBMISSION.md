@@ -108,8 +108,8 @@ Demo: <video link>
 ---
 
 ## Pre-submit checklist
-- [ ] GitHub repo pushed & public: https://github.com/watarus/mantle
+- [x] GitHub repo pushed & public: https://github.com/watarus/mantle
 - [ ] Demo video recorded (docs/DEMO.md) & uploaded; link added above
-- [ ] BUIDL created on DoraHacks with the fields above
-- [ ] BUIDL submitted to "The Turing Test Hackathon 2026" / AI × RWA track
+- [x] BUIDL created on DoraHacks: https://dorahacks.io/buidl/44319
+- [x] BUIDL submitted to "The Turing Test Hackathon 2026" / AI × RWA track (under review)
 - [ ] X thread posted; linked in the BUIDL if required
