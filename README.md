@@ -146,6 +146,35 @@ Enable the LLM brain by setting `ANTHROPIC_API_KEY` and `AI_PROVIDER=claude` —
 
 **Live proof** — the agent's first autonomous rebalance, recorded on-chain (decision #0): [`0x50887bbb6183238ab7e677b766dd5c2e5db9eeae0866fe329ddf0e3ac67a0b91`](https://explorer.sepolia.mantle.xyz/tx/0x50887bbb6183238ab7e677b766dd5c2e5db9eeae0866fe329ddf0e3ac67a0b91) — moved the portfolio from 100% cash to the risk-adjusted target `[1829, 1353, 6818]` bps (mUSDY / mETH / mUSDY-T), confidence 6799 bps.
 
+### The decision is stored on-chain — verify it yourself
+
+The decision isn't just an event in one transaction; it's a permanent entry in the vault's `Decision[]` log. Read it back straight from the chain with no tooling beyond `cast`:
+
+```bash
+cast call 0xe262d180fa8C88B6CBE1Ec160aBC1DD45bFCD274 \
+  "getDecision(uint256)(uint64,uint64,uint256,uint256,uint16,bytes32,uint16[])" 0 \
+  --rpc-url https://rpc.sepolia.mantle.xyz
+```
+
+returns the recorded decision #0:
+
+```
+timestamp        1780757439            # 2026-06-06 14:50:39 UTC
+blockNumber      39606383
+totalValueBefore 1000000.033           # portfolio value pre-rebalance
+totalValueAfter  999182.93             # post (0.1% swap-fee cost)
+confidenceBps    6799                  # agent confidence 67.99%
+rationaleHash    0x41b2fc18…a4b0f0a8   # keccak256 commitment of the agent's thesis
+weightsBps       [1829, 1353, 6818]    # mUSDY / mETH / mUSDY-T target allocation
+```
+
+`decisionsLength()` confirms the count grows with every rebalance, and the `rationaleHash` is a tamper-proof commitment — the agent cannot rewrite *why* it acted after the fact. Anyone can verify the thesis text matches:
+
+```bash
+cast keccak "Risk-adjusted carry allocation (APY / sqrt(volatility)). Cash floor 1000 bps reserved for liquidity. mUSDY: apy=50 bps vol=50 bps score=7.07 -> 1829 bps; mETH: apy=400 bps vol=1200 bps score=11.55 -> 1353 bps; mUSDY-T: apy=520 bps vol=80 bps score=58.14 -> 6818 bps;"
+# -> 0x41b2fc18a460f649a82fd94a3c99bd304688ce387d382e1e334f3ea4a4b0f0a8  ✓ matches on-chain
+```
+
 ---
 
 ## Repo layout
