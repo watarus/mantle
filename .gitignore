@@ -1,0 +1,21 @@
+# Go
+/bin/
+*.test
+*.out
+coverage.txt
+
+# Foundry build artifacts
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# Env / secrets
+.env
+.env.local
+*.pem
+deployments/*.local.json
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
