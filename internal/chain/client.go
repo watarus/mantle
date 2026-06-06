@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"math/big"
 	"strings"
+	"time"
 
 	"github.com/ethereum/go-ethereum/accounts/abi/bind"
 	"github.com/ethereum/go-ethereum/common"
@@ -91,11 +92,43 @@ func (c *Client) ReadOnly() bool { return c.key == nil }
 
 func (c *Client) callVault(ctx context.Context, method string, args ...interface{}) ([]interface{}, error) {
 	var out []interface{}
-	err := c.vaultC.Call(&bind.CallOpts{Context: ctx}, &out, method, args...)
+	err := retryRPC(ctx, func() error {
+		out = nil
+		return c.vaultC.Call(&bind.CallOpts{Context: ctx}, &out, method, args...)
+	})
 	if err != nil {
 		return nil, fmt.Errorf("chain: call vault.%s: %w", method, err)
 	}
 	return out, nil
+}
+
+// retryRPC retries fn with exponential backoff when the public RPC rate-limits
+// us (HTTP 429 / "rate limit"). Other errors return immediately.
+func retryRPC(ctx context.Context, fn func() error) error {
+	const maxAttempts = 6
+	backoff := 250 * time.Millisecond
+	var err error
+	for attempt := 0; attempt < maxAttempts; attempt++ {
+		if err = fn(); err == nil || !isRateLimited(err) {
+			return err
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(backoff):
+		}
+		backoff *= 2
+	}
+	return err
+}
+
+func isRateLimited(err error) bool {
+	if err == nil {
+		return false
+	}
+	s := strings.ToLower(err.Error())
+	return strings.Contains(s, "429") || strings.Contains(s, "rate limit") ||
+		strings.Contains(s, "too many requests")
 }
 
 // TotalValue returns the portfolio value in the numeraire (1e18-scaled).
@@ -209,7 +242,11 @@ func (c *Client) AssetInfo(ctx context.Context, addr common.Address) (*AssetInfo
 
 	read := func(method string, args ...interface{}) ([]interface{}, error) {
 		var out []interface{}
-		if err := token.Call(opts, &out, method, args...); err != nil {
+		err := retryRPC(ctx, func() error {
+			out = nil
+			return token.Call(opts, &out, method, args...)
+		})
+		if err != nil {
 			return nil, fmt.Errorf("chain: call %s.%s: %w", addr.Hex(), method, err)
 		}
 		return out, nil

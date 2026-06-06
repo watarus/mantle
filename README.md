@@ -134,13 +134,15 @@ Enable the LLM brain by setting `ANTHROPIC_API_KEY` and `AI_PROVIDER=claude` —
 
 | Contract | Address |
 |---|---|
-| YieldVault | `<filled in after the live deploy>` |
-| MockSwapRouter | `<…>` |
-| mUSDY (cash) | `<…>` |
-| mETH | `<…>` |
-| mUSDY-T | `<…>` |
+| YieldVault | [`0xe262d180fa8C88B6CBE1Ec160aBC1DD45bFCD274`](https://explorer.sepolia.mantle.xyz/address/0xe262d180fa8C88B6CBE1Ec160aBC1DD45bFCD274) |
+| MockSwapRouter | [`0x3B7ae32103D3F666a8b33F9B06C5Fa7Aa42322C1`](https://explorer.sepolia.mantle.xyz/address/0x3B7ae32103D3F666a8b33F9B06C5Fa7Aa42322C1) |
+| mUSDY (cash) | [`0xFF242268A31bF1276c4976FF7aD84Ecd4ea43B94`](https://explorer.sepolia.mantle.xyz/address/0xFF242268A31bF1276c4976FF7aD84Ecd4ea43B94) |
+| mETH | [`0x694899F78A0c1f546F22e290a601De4713748CDB`](https://explorer.sepolia.mantle.xyz/address/0x694899F78A0c1f546F22e290a601De4713748CDB) |
+| mUSDY-T | [`0x99b772725E4D5502086c0b943E61Cf151e628569`](https://explorer.sepolia.mantle.xyz/address/0x99b772725E4D5502086c0b943E61Cf151e628569) |
 
 > Explorer: https://explorer.sepolia.mantle.xyz — see the `Rebalanced` events and `getDecision(id)` for the on-chain trace.
+
+**Live proof** — the agent's first autonomous rebalance, recorded on-chain (decision #0): [`0x50887bbb6183238ab7e677b766dd5c2e5db9eeae0866fe329ddf0e3ac67a0b91`](https://explorer.sepolia.mantle.xyz/tx/0x50887bbb6183238ab7e677b766dd5c2e5db9eeae0866fe329ddf0e3ac67a0b91) — moved the portfolio from 100% cash to the risk-adjusted target `[1829, 1353, 6818]` bps (mUSDY / mETH / mUSDY-T), confidence 6799 bps.
 
 ---
 
